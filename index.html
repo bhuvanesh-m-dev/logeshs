@@ -1,1061 +1,577 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>LogeshWaran S - Embedded Systems & IoT Engineer</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <title>LogeshWaran S | IoT Developer & ECE Student</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700&family=Rajdhani:wght@300;500;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        neon: '#00f3ff',
+                        neonPurple: '#bc13fe',
+                        darkBg: '#0a0a0a',
+                        cardBg: 'rgba(20, 20, 20, 0.7)'
+                    },
+                    fontFamily: {
+                        sans: ['Rajdhani', 'sans-serif'],
+                        tech: ['Orbitron', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
-        
-        :root {
-            --primary-color: #1a3c8b;
-            --secondary-color: #00b4d8;
-            --accent-color: #ff9e00;
-            --light-color: #f8f9fa;
-            --dark-color: #212529;
-            --gray-color: #6c757d;
-            --light-gray: #e9ecef;
-        }
-        
         body {
-            color: var(--dark-color);
-            line-height: 1.6;
-            background-color: #f5f7ff;
+            background-color: #050505;
+            color: #e0e0e0;
+            overflow-x: hidden;
         }
-        
-        .container {
-            width: 90%;
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 20px;
-        }
-        
-        section {
-            padding: 80px 0;
-        }
-        
-        .section-title {
-            text-align: center;
-            margin-bottom: 50px;
-            position: relative;
-        }
-        
-        .section-title h2 {
-            font-size: 2.5rem;
-            color: var(--primary-color);
-            display: inline-block;
-            padding-bottom: 10px;
-        }
-        
-        .section-title h2::after {
-            content: '';
-            position: absolute;
-            width: 70px;
-            height: 4px;
-            background-color: var(--secondary-color);
-            bottom: 0;
-            left: 50%;
-            transform: translateX(-50%);
-        }
-        
-        /* Header & Navigation */
-        header {
-            background-color: white;
-            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.1);
+
+        /* Canvas Background */
+        #canvas-bg {
             position: fixed;
-            width: 100%;
             top: 0;
-            z-index: 1000;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
         }
-        
-        nav {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 20px 0;
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
         }
-        
-        .logo {
-            font-size: 1.8rem;
-            font-weight: 700;
-            color: var(--primary-color);
+        ::-webkit-scrollbar-track {
+            background: #0a0a0a;
         }
-        
-        .logo span {
-            color: var(--secondary-color);
+        ::-webkit-scrollbar-thumb {
+            background: #00f3ff;
+            border-radius: 4px;
         }
-        
-        .nav-links {
-            display: flex;
-            list-style: none;
-        }
-        
-        .nav-links li {
-            margin-left: 30px;
-        }
-        
-        .nav-links a {
-            text-decoration: none;
-            color: var(--dark-color);
-            font-weight: 500;
-            transition: color 0.3s;
-        }
-        
-        .nav-links a:hover {
-            color: var(--primary-color);
-        }
-        
-        .mobile-menu-btn {
-            display: none;
-            font-size: 1.5rem;
-            cursor: pointer;
-            color: var(--primary-color);
-        }
-        
-        /* Hero Section */
-        .hero {
-            padding-top: 150px;
-            background: linear-gradient(135deg, #f5f7ff 0%, #e3f2fd 100%);
-            position: relative;
-            overflow: hidden;
-        }
-        
-        .hero-content {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-        }
-        
-        .hero-text {
-            flex: 1;
-            padding-right: 50px;
-        }
-        
-        .hero-image {
-            flex: 1;
-            text-align: center;
-        }
-        
-        .hero-image img {
-            max-width: 100%;
-            border-radius: 20px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
-        }
-        
-        .hero h1 {
-            font-size: 3.2rem;
-            color: var(--primary-color);
-            margin-bottom: 10px;
-        }
-        
-        .hero .subtitle {
-            font-size: 1.5rem;
-            color: var(--secondary-color);
-            margin-bottom: 20px;
-            font-weight: 600;
-        }
-        
-        .hero .tagline {
-            font-size: 1.2rem;
-            color: var(--gray-color);
-            margin-bottom: 25px;
-            font-style: italic;
-            border-left: 4px solid var(--accent-color);
-            padding-left: 15px;
-        }
-        
-        .hero-bio {
-            font-size: 1.1rem;
-            margin-bottom: 30px;
-            color: var(--dark-color);
-        }
-        
-        .cta-buttons {
-            display: flex;
-            gap: 15px;
-        }
-        
-        .btn {
-            padding: 12px 30px;
-            border-radius: 50px;
-            text-decoration: none;
-            font-weight: 600;
-            display: inline-block;
+
+        /* Glassmorphism Card */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
             transition: all 0.3s ease;
         }
-        
-        .btn-primary {
-            background-color: var(--primary-color);
-            color: white;
-        }
-        
-        .btn-primary:hover {
-            background-color: #0d2a6e;
-            transform: translateY(-3px);
-            box-shadow: 0 10px 20px rgba(26, 60, 139, 0.2);
-        }
-        
-        .btn-secondary {
-            background-color: transparent;
-            color: var(--primary-color);
-            border: 2px solid var(--primary-color);
-        }
-        
-        .btn-secondary:hover {
-            background-color: rgba(26, 60, 139, 0.05);
-            transform: translateY(-3px);
-        }
-        
-        /* About Section */
-        .about-content {
-            display: flex;
-            align-items: center;
-            gap: 50px;
-        }
-        
-        .about-text {
-            flex: 1.5;
-        }
-        
-        .about-skills {
-            flex: 1;
-            background-color: white;
-            padding: 30px;
-            border-radius: 10px;
-            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
-        }
-        
-        .about-text p {
-            margin-bottom: 20px;
-            font-size: 1.1rem;
-        }
-        
-        .skill-category {
-            margin-bottom: 25px;
-        }
-        
-        .skill-category h4 {
-            color: var(--primary-color);
-            margin-bottom: 10px;
-            font-size: 1.2rem;
-        }
-        
-        .skill-tags {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-        }
-        
-        .skill-tag {
-            background-color: var(--light-gray);
-            padding: 8px 15px;
-            border-radius: 50px;
-            font-size: 0.9rem;
-            color: var(--dark-color);
-        }
-        
-        /* Projects Section */
-        .projects-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
-            gap: 30px;
-        }
-        
-        .project-card {
-            background-color: white;
-            border-radius: 10px;
-            overflow: hidden;
-            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
-            transition: transform 0.3s ease;
-        }
-        
-        .project-card:hover {
-            transform: translateY(-10px);
-        }
-        
-        .project-header {
-            padding: 25px 25px 15px;
-            border-bottom: 1px solid var(--light-gray);
-        }
-        
-        .project-title {
-            font-size: 1.4rem;
-            color: var(--primary-color);
-            margin-bottom: 5px;
-        }
-        
-        .project-category {
-            color: var(--secondary-color);
-            font-weight: 600;
-            font-size: 0.9rem;
-        }
-        
-        .project-body {
-            padding: 20px 25px;
-        }
-        
-        .project-description {
-            margin-bottom: 20px;
-            color: var(--gray-color);
-        }
-        
-        .project-tech {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-        }
-        
-        .tech-tag {
-            background-color: #e7f4ff;
-            color: var(--primary-color);
-            padding: 5px 12px;
-            border-radius: 50px;
-            font-size: 0.85rem;
-        }
-        
-        /* Education & Experience */
-        .timeline {
-            position: relative;
-            max-width: 800px;
-            margin: 0 auto;
-        }
-        
-        .timeline::after {
-            content: '';
-            position: absolute;
-            width: 6px;
-            background-color: var(--secondary-color);
-            top: 0;
-            bottom: 0;
-            left: 50%;
-            margin-left: -3px;
-            border-radius: 3px;
-        }
-        
-        .timeline-item {
-            padding: 10px 40px;
-            position: relative;
-            width: 50%;
-            box-sizing: border-box;
-        }
-        
-        .timeline-item:nth-child(odd) {
-            left: 0;
-        }
-        
-        .timeline-item:nth-child(even) {
-            left: 50%;
-        }
-        
-        .timeline-content {
-            padding: 20px 30px;
-            background-color: white;
-            border-radius: 10px;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
-            position: relative;
-        }
-        
-        .timeline-item:nth-child(odd) .timeline-content::after {
-            content: '';
-            position: absolute;
-            width: 20px;
-            height: 20px;
-            right: -10px;
-            background-color: white;
-            top: 20px;
-            transform: rotate(45deg);
-            box-shadow: 3px -3px 5px rgba(0, 0, 0, 0.05);
-        }
-        
-        .timeline-item:nth-child(even) .timeline-content::after {
-            content: '';
-            position: absolute;
-            width: 20px;
-            height: 20px;
-            left: -10px;
-            background-color: white;
-            top: 20px;
-            transform: rotate(45deg);
-            box-shadow: -3px 3px 5px rgba(0, 0, 0, 0.05);
-        }
-        
-        .timeline-content h3 {
-            color: var(--primary-color);
-            margin-bottom: 5px;
-        }
-        
-        .timeline-content .date {
-            color: var(--secondary-color);
-            font-weight: 600;
-            margin-bottom: 10px;
-            font-size: 0.9rem;
-        }
-        
-        .timeline-item .circle {
-            position: absolute;
-            width: 20px;
-            height: 20px;
-            right: -10px;
-            background-color: white;
-            border: 5px solid var(--secondary-color);
-            border-radius: 50%;
-            top: 20px;
-            z-index: 1;
-        }
-        
-        .timeline-item:nth-child(even) .circle {
-            left: -10px;
-        }
-        
-        /* Contact Section */
-        .contact-section {
-            background-color: var(--light-color);
-        }
-        
-        .contact-content {
-            display: flex;
-            gap: 50px;
-        }
-        
-        .contact-info {
-            flex: 1;
-        }
-        
-        .contact-form {
-            flex: 1.5;
-        }
-        
-        .contact-item {
-            display: flex;
-            align-items: flex-start;
-            margin-bottom: 25px;
-        }
-        
-        .contact-icon {
-            background-color: var(--primary-color);
-            color: white;
-            width: 50px;
-            height: 50px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin-right: 15px;
-            flex-shrink: 0;
-        }
-        
-        .contact-details h4 {
-            color: var(--primary-color);
-            margin-bottom: 5px;
-        }
-        
-        .contact-details a {
-            color: var(--gray-color);
-            text-decoration: none;
-            transition: color 0.3s;
-        }
-        
-        .contact-details a:hover {
-            color: var(--primary-color);
-        }
-        
-        .social-links {
-            display: flex;
-            gap: 15px;
-            margin-top: 20px;
-        }
-        
-        .social-link {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            width: 40px;
-            height: 40px;
-            background-color: var(--light-gray);
-            color: var(--primary-color);
-            border-radius: 50%;
-            text-decoration: none;
-            transition: all 0.3s;
-        }
-        
-        .social-link:hover {
-            background-color: var(--primary-color);
-            color: white;
+
+        .glass-card:hover {
+            border-color: #00f3ff;
+            box-shadow: 0 0 15px rgba(0, 243, 255, 0.2);
             transform: translateY(-5px);
         }
-        
-        .form-group {
-            margin-bottom: 20px;
+
+        /* Neon Text Glow */
+        .text-glow {
+            text-shadow: 0 0 10px rgba(0, 243, 255, 0.5);
         }
-        
-        .form-group label {
-            display: block;
-            margin-bottom: 8px;
-            color: var(--dark-color);
-            font-weight: 500;
+
+        /* Typing Cursor */
+        .typing-cursor::after {
+            content: '|';
+            animation: blink 1s step-start infinite;
         }
-        
-        .form-control {
+
+        @keyframes blink {
+            50% { opacity: 0; }
+        }
+
+        /* Scroll Reveal Animation Classes */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Navigation Link Hover */
+        .nav-link {
+            position: relative;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -2px;
+            left: 0;
+            background-color: #00f3ff;
+            transition: width 0.3s;
+        }
+        .nav-link:hover::after {
             width: 100%;
-            padding: 12px 15px;
-            border: 1px solid #ddd;
-            border-radius: 5px;
-            font-size: 1rem;
-            transition: border 0.3s;
-        }
-        
-        .form-control:focus {
-            outline: none;
-            border-color: var(--primary-color);
-        }
-        
-        textarea.form-control {
-            min-height: 150px;
-            resize: vertical;
-        }
-        
-        /* Footer */
-        footer {
-            background-color: var(--primary-color);
-            color: white;
-            padding: 60px 0 30px;
-            text-align: center;
-        }
-        
-        .footer-content {
-            max-width: 800px;
-            margin: 0 auto;
-        }
-        
-        .footer-logo {
-            font-size: 2rem;
-            font-weight: 700;
-            margin-bottom: 20px;
-        }
-        
-        .footer-logo span {
-            color: var(--secondary-color);
-        }
-        
-        .footer-text {
-            margin-bottom: 30px;
-            font-size: 1.1rem;
-            opacity: 0.9;
-        }
-        
-        .copyright {
-            padding-top: 30px;
-            border-top: 1px solid rgba(255, 255, 255, 0.1);
-            font-size: 0.9rem;
-            opacity: 0.7;
-        }
-        
-        /* Responsive Design */
-        @media (max-width: 992px) {
-            .hero-content, .about-content, .contact-content {
-                flex-direction: column;
-            }
-            
-            .hero-text, .about-text, .contact-info, .contact-form {
-                padding-right: 0;
-                width: 100%;
-            }
-            
-            .hero {
-                padding-top: 120px;
-            }
-            
-            .hero h1 {
-                font-size: 2.5rem;
-            }
-            
-            .hero .subtitle {
-                font-size: 1.3rem;
-            }
-        }
-        
-        @media (max-width: 768px) {
-            .nav-links {
-                display: none;
-                position: absolute;
-                top: 100%;
-                left: 0;
-                width: 100%;
-                background-color: white;
-                flex-direction: column;
-                padding: 20px;
-                box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
-            }
-            
-            .nav-links.active {
-                display: flex;
-            }
-            
-            .nav-links li {
-                margin: 10px 0;
-            }
-            
-            .mobile-menu-btn {
-                display: block;
-            }
-            
-            .timeline::after {
-                left: 31px;
-            }
-            
-            .timeline-item {
-                width: 100%;
-                padding-left: 70px;
-                padding-right: 25px;
-            }
-            
-            .timeline-item:nth-child(even) {
-                left: 0;
-            }
-            
-            .timeline-item .circle {
-                left: 21px;
-            }
-            
-            .timeline-item:nth-child(even) .circle {
-                left: 21px;
-            }
-            
-            .timeline-item:nth-child(odd) .timeline-content::after,
-            .timeline-item:nth-child(even) .timeline-content::after {
-                left: -10px;
-                right: auto;
-            }
-            
-            .projects-grid {
-                grid-template-columns: 1fr;
-            }
         }
     </style>
 </head>
-<body>
-    <!-- Header & Navigation -->
-    <header>
-        <div class="container">
-            <nav>
-                <div class="logo">Logesh<span>Waran</span></div>
-                <ul class="nav-links">
-                    <li><a href="#home">Home</a></li>
-                    <li><a href="#about">About</a></li>
-                    <li><a href="#projects">Projects</a></li>
-                    <li><a href="#education">Education</a></li>
-                    <li><a href="#contact">Contact</a></li>
-                </ul>
-                <div class="mobile-menu-btn">
-                    <i class="fas fa-bars"></i>
-                </div>
-            </nav>
+<body class="antialiased">
+
+    <!-- Background Animation -->
+    <canvas id="canvas-bg"></canvas>
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 glass-card border-b-0 rounded-none px-6 py-4">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <a href="#" class="text-2xl font-tech font-bold text-white tracking-wider">
+                LS<span class="text-neon">.IOT</span>
+            </a>
+            
+            <!-- Desktop Menu -->
+            <div class="hidden md:flex space-x-8 text-lg font-medium">
+                <a href="#home" class="nav-link text-white hover:text-neon transition">Home</a>
+                <a href="#about" class="nav-link text-white hover:text-neon transition">About</a>
+                <a href="#skills" class="nav-link text-white hover:text-neon transition">Skills</a>
+                <a href="#projects" class="nav-link text-white hover:text-neon transition">Projects</a>
+                <a href="#contact" class="nav-link text-white hover:text-neon transition">Contact</a>
+            </div>
+
+            <!-- Mobile Menu Button -->
+            <button id="menu-btn" class="md:hidden text-white hover:text-neon">
+                <i data-lucide="menu"></i>
+            </button>
         </div>
-    </header>
+
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden absolute top-full left-0 w-full glass-card border-t-0 p-4 flex-col space-y-4">
+            <a href="#home" class="block text-white hover:text-neon">Home</a>
+            <a href="#about" class="block text-white hover:text-neon">About</a>
+            <a href="#skills" class="block text-white hover:text-neon">Skills</a>
+            <a href="#projects" class="block text-white hover:text-neon">Projects</a>
+            <a href="#contact" class="block text-white hover:text-neon">Contact</a>
+        </div>
+    </nav>
 
     <!-- Hero Section -->
-    <section id="home" class="hero">
-        <div class="container">
-            <div class="hero-content">
-                <div class="hero-text">
-                    <h1>LogeshWaran S</h1>
-                    <div class="subtitle">2nd Year — Electronics & Communication Engineering (ECE)</div>
-                    <div class="subtitle">TJS Engineering College</div>
-                    <div class="tagline">Aspiring Embedded Systems & IoT Engineer • Problem-solver • Maker</div>
-                    
-                    <div class="tagline">Designing reliable electronics and intuitive embedded solutions — from concept to prototype.</div>
-                    
-                    <p class="hero-bio">
-                        I’m LogeshWaran, a 2nd-year ECE student at TJS Engineering College with a passion for embedded systems, IoT, and signal processing. I enjoy turning circuit ideas into working prototypes, writing clean firmware, and learning modern tools for electronics design and software-hardware integration.
-                    </p>
-                    
-                    <div class="cta-buttons">
-                        <a href="#projects" class="btn btn-primary">View My Projects</a>
-                        <a href="#contact" class="btn btn-secondary">Contact Me</a>
+    <section id="home" class="min-h-screen flex items-center justify-center px-6 relative">
+        <div class="max-w-4xl w-full text-center z-10">
+            <p class="text-neon text-xl mb-4 font-tech tracking-widest reveal">HELLO WORLD, I AM</p>
+            <h1 class="text-5xl md:text-7xl font-bold text-white mb-6 reveal font-tech">
+                LOGESHWARAN S
+            </h1>
+            <h2 class="text-2xl md:text-4xl text-gray-400 mb-8 reveal">
+                ECE Student & <span class="text-neon typing-cursor" id="typewriter"></span>
+            </h2>
+            <p class="text-gray-400 max-w-2xl mx-auto mb-10 text-lg reveal">
+                Bridging the gap between hardware and software. Building smart solutions for a connected future.
+            </p>
+            <div class="flex justify-center gap-4 reveal">
+                <a href="#projects" class="px-8 py-3 bg-transparent border border-neon text-neon font-bold hover:bg-neon hover:text-black transition-all duration-300 rounded">
+                    View Projects
+                </a>
+                <a href="#contact" class="px-8 py-3 bg-gray-800 text-white font-bold hover:bg-gray-700 transition-all duration-300 rounded border border-gray-700">
+                    Contact Me
+                </a>
+            </div>
+        </div>
+        
+        <!-- Animated Scroll Down Indicator -->
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce text-neon">
+            <i data-lucide="chevrons-down" size="32"></i>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 px-6">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-4xl font-tech font-bold text-center mb-16 text-white reveal">
+                <span class="text-neon">01.</span> About Me
+            </h2>
+            
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="reveal relative">
+                    <div class="absolute -inset-4 bg-neon/20 blur-xl rounded-full"></div>
+                    <div class="relative glass-card p-8 rounded-2xl border border-gray-800">
+                        <i data-lucide="cpu" class="w-16 h-16 text-neon mb-6"></i>
+                        <p class="text-lg text-gray-300 leading-relaxed mb-4">
+                            I am a 2nd-year <strong>Electronics and Communication Engineering (ECE)</strong> student passionate about the Internet of Things (IoT).
+                        </p>
+                        <p class="text-lg text-gray-300 leading-relaxed">
+                            My journey involves understanding how microcontrollers talk to the cloud. I love turning raw data from sensors into actionable insights. Whether it's circuit design or coding embedded systems, I'm always eager to learn and build.
+                        </p>
                     </div>
                 </div>
-                <div class="hero-image">
-                    <img src="https://images.unsplash.com/photo-1517077304055-6e89abbf09b0?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Electronics Workspace">
+                
+                <div class="grid grid-cols-2 gap-4 reveal">
+                    <div class="glass-card p-6 rounded-xl text-center">
+                        <i data-lucide="zap" class="w-10 h-10 text-yellow-400 mx-auto mb-3"></i>
+                        <h3 class="font-bold text-white">Electronics</h3>
+                        <p class="text-sm text-gray-400">Circuit Design & Analysis</p>
+                    </div>
+                    <div class="glass-card p-6 rounded-xl text-center">
+                        <i data-lucide="wifi" class="w-10 h-10 text-neon mx-auto mb-3"></i>
+                        <h3 class="font-bold text-white">IoT</h3>
+                        <p class="text-sm text-gray-400">Smart Connectivity</p>
+                    </div>
+                    <div class="glass-card p-6 rounded-xl text-center">
+                        <i data-lucide="code" class="w-10 h-10 text-green-400 mx-auto mb-3"></i>
+                        <h3 class="font-bold text-white">Programming</h3>
+                        <p class="text-sm text-gray-400">Embedded C & Python</p>
+                    </div>
+                    <div class="glass-card p-6 rounded-xl text-center">
+                        <i data-lucide="bot" class="w-10 h-10 text-pink-500 mx-auto mb-3"></i>
+                        <h3 class="font-bold text-white">Automation</h3>
+                        <p class="text-sm text-gray-400">Robotics & Control</p>
+                    </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- About Section -->
-    <section id="about" class="about">
-        <div class="container">
-            <div class="section-title">
-                <h2>About Me</h2>
-            </div>
-            
-            <div class="about-content">
-                <div class="about-text">
-                    <p>
-                        A motivated and disciplined 2nd-year Electronics & Communication Engineering student with hands-on experience in microcontroller programming (Arduino, ESP32), PCB prototyping, and sensor interfacing. Strong fundamentals in digital and analog electronics, signal processing, and communication systems complemented by practical projects in IoT and automation.
-                    </p>
-                    <p>
-                        Comfortable working in team environments and delivering project documentation, schematics, and firmware. Seeking internships or part-time roles in embedded systems, IoT product development, or electronics design to build industrial experience and contribute to real-world hardware-software products.
-                    </p>
-                    <p>
-                        <strong>Resume Objective:</strong> Seeking an internship in embedded systems or IoT product development where I can apply my skills in microcontroller programming, circuit design, and embedded firmware to build practical, user-focused solutions.
-                    </p>
+    <!-- Skills Section -->
+    <section id="skills" class="py-20 px-6 bg-black/30">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-4xl font-tech font-bold text-center mb-16 text-white reveal">
+                <span class="text-neon">02.</span> Technical Arsenal
+            </h2>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Hardware -->
+                <div class="glass-card p-6 rounded-xl reveal">
+                    <h3 class="text-xl font-bold text-white mb-6 flex items-center">
+                        <i data-lucide="hard-drive" class="mr-3 text-neon"></i> Hardware
+                    </h3>
+                    <div class="space-y-4">
+                        <div class="flex justify-between items-center text-gray-300">
+                            <span>Arduino / ESP32</span>
+                            <div class="w-24 h-2 bg-gray-700 rounded-full overflow-hidden">
+                                <div class="h-full bg-neon w-[90%]"></div>
+                            </div>
+                        </div>
+                        <div class="flex justify-between items-center text-gray-300">
+                            <span>Raspberry Pi</span>
+                            <div class="w-24 h-2 bg-gray-700 rounded-full overflow-hidden">
+                                <div class="h-full bg-neon w-[75%]"></div>
+                            </div>
+                        </div>
+                        <div class="flex justify-between items-center text-gray-300">
+                            <span>Sensors & Actuators</span>
+                            <div class="w-24 h-2 bg-gray-700 rounded-full overflow-hidden">
+                                <div class="h-full bg-neon w-[85%]"></div>
+                            </div>
+                        </div>
+                         <div class="flex justify-between items-center text-gray-300">
+                            <span>PCB Design</span>
+                            <div class="w-24 h-2 bg-gray-700 rounded-full overflow-hidden">
+                                <div class="h-full bg-neon w-[60%]"></div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
-                
-                <div class="about-skills">
-                    <div class="skill-category">
-                        <h4>Technical Skills</h4>
-                        <div class="skill-tags">
-                            <span class="skill-tag">Arduino (AVR)</span>
-                            <span class="skill-tag">ESP32</span>
-                            <span class="skill-tag">STM32</span>
-                            <span class="skill-tag">C/C++</span>
-                            <span class="skill-tag">Python</span>
-                            <span class="skill-tag">PCB Design</span>
-                            <span class="skill-tag">KiCad</span>
-                            <span class="skill-tag">EasyEDA</span>
-                            <span class="skill-tag">UART/SPI/I²C</span>
-                            <span class="skill-tag">MQTT</span>
-                            <span class="skill-tag">Git</span>
-                            <span class="skill-tag">VS Code</span>
-                            <span class="skill-tag">PlatformIO</span>
-                        </div>
+
+                <!-- Software -->
+                <div class="glass-card p-6 rounded-xl reveal transition-delay-200">
+                    <h3 class="text-xl font-bold text-white mb-6 flex items-center">
+                        <i data-lucide="terminal" class="mr-3 text-neonPurple"></i> Software
+                    </h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1 border border-gray-600 rounded-full text-sm text-gray-300">C / C++</span>
+                        <span class="px-3 py-1 border border-gray-600 rounded-full text-sm text-gray-300">Python</span>
+                        <span class="px-3 py-1 border border-gray-600 rounded-full text-sm text-gray-300">HTML/CSS</span>
+                        <span class="px-3 py-1 border border-gray-600 rounded-full text-sm text-gray-300">JavaScript</span>
+                        <span class="px-3 py-1 border border-gray-600 rounded-full text-sm text-gray-300">MATLAB</span>
                     </div>
-                    
-                    <div class="skill-category">
-                        <h4>Soft Skills</h4>
-                        <div class="skill-tags">
-                            <span class="skill-tag">Problem Solving</span>
-                            <span class="skill-tag">Technical Documentation</span>
-                            <span class="skill-tag">Teamwork</span>
-                            <span class="skill-tag">Communication</span>
-                            <span class="skill-tag">Time Management</span>
-                            <span class="skill-tag">Iterative Prototyping</span>
-                        </div>
-                    </div>
-                    
-                    <div class="skill-category">
-                        <h4>Certifications</h4>
-                        <div class="skill-tags">
-                            <span class="skill-tag">IoT Foundations (online)</span>
-                            <span class="skill-tag">Embedded C Programming</span>
-                            <span class="skill-tag">PCB Design Workshop</span>
-                        </div>
-                    </div>
+                </div>
+
+                <!-- IoT Protocols & Tools -->
+                <div class="glass-card p-6 rounded-xl reveal transition-delay-400">
+                    <h3 class="text-xl font-bold text-white mb-6 flex items-center">
+                        <i data-lucide="network" class="mr-3 text-green-400"></i> Protocols
+                    </h3>
+                    <ul class="space-y-2 text-gray-300">
+                        <li class="flex items-center"><i data-lucide="check-circle" class="w-4 h-4 mr-2 text-green-500"></i> MQTT</li>
+                        <li class="flex items-center"><i data-lucide="check-circle" class="w-4 h-4 mr-2 text-green-500"></i> HTTP/REST API</li>
+                        <li class="flex items-center"><i data-lucide="check-circle" class="w-4 h-4 mr-2 text-green-500"></i> I2C / SPI / UART</li>
+                        <li class="flex items-center"><i data-lucide="check-circle" class="w-4 h-4 mr-2 text-green-500"></i> Blynk / ThingSpeak</li>
+                    </ul>
                 </div>
             </div>
         </div>
     </section>
 
     <!-- Projects Section -->
-    <section id="projects" class="projects">
-        <div class="container">
-            <div class="section-title">
-                <h2>Projects</h2>
-            </div>
-            
-            <div class="projects-grid">
-                <!-- Project 1 -->
-                <div class="project-card">
-                    <div class="project-header">
-                        <h3 class="project-title">Smart Room Environment Monitor</h3>
-                        <div class="project-category">Embedded / IoT</div>
-                    </div>
-                    <div class="project-body">
-                        <p class="project-description">
-                            Built an ESP32-based sensor node measuring temperature, humidity, and air quality. Data sent to a lightweight MQTT broker and visualized on a web dashboard. Features data logging to SD and OTA firmware updates.
-                        </p>
-                        <div class="project-tech">
-                            <span class="tech-tag">ESP32</span>
-                            <span class="tech-tag">DHT22/BME280</span>
-                            <span class="tech-tag">MQTT</span>
-                            <span class="tech-tag">HTML Dashboard</span>
-                            <span class="tech-tag">PlatformIO</span>
-                        </div>
-                    </div>
-                </div>
-                
-                <!-- Project 2 -->
-                <div class="project-card">
-                    <div class="project-header">
-                        <h3 class="project-title">Obstacle-Avoiding Mini Robot</h3>
-                        <div class="project-category">Robotics / Embedded</div>
-                    </div>
-                    <div class="project-body">
-                        <p class="project-description">
-                            Designed a small wheeled robot using ultrasonic sensors and motor drivers to autonomously avoid obstacles. Implemented PID-based motor control for stable movement and a simple remote-control mode via Bluetooth.
-                        </p>
-                        <div class="project-tech">
-                            <span class="tech-tag">Arduino Uno</span>
-                            <span class="tech-tag">HC-SR04</span>
-                            <span class="tech-tag">L298N</span>
-                            <span class="tech-tag">HC-05 Bluetooth</span>
-                            <span class="tech-tag">PID Control</span>
-                        </div>
-                    </div>
-                </div>
-                
-                <!-- Project 3 -->
-                <div class="project-card">
-                    <div class="project-header">
-                        <h3 class="project-title">PWM-Based LED Dimmer & AC Light Controller</h3>
-                        <div class="project-category">Power & Control</div>
-                    </div>
-                    <div class="project-body">
-                        <p class="project-description">
-                            Developed a circuit and firmware to dim LED strips using PWM and to control AC loads through opto-isolated TRIAC driver for mains switching (prototype on isolated breadboard with safety precautions). Added a UI knob (encoder) and state persistence.
-                        </p>
-                        <div class="project-tech">
-                            <span class="tech-tag">AVR/Arduino</span>
-                            <span class="tech-tag">TRIAC Circuit</span>
-                            <span class="tech-tag">Rotary Encoder</span>
-                            <span class="tech-tag">EEPROM Storage</span>
-                            <span class="tech-tag">PWM Control</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+    <section id="projects" class="py-20 px-6">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-4xl font-tech font-bold text-center mb-16 text-white reveal">
+                <span class="text-neon">03.</span> Featured Projects
+            </h2>
 
-    <!-- Education & Experience -->
-    <section id="education" class="education">
-        <div class="container">
-            <div class="section-title">
-                <h2>Education & Experience</h2>
-            </div>
-            
-            <div class="timeline">
-                <!-- Education -->
-                <div class="timeline-item">
-                    <div class="circle"></div>
-                    <div class="timeline-content">
-                        <h3>TJS Engineering College</h3>
-                        <div class="date">2023 - 2027 (Expected)</div>
-                        <p><strong>Bachelor of Engineering (B.E.), Electronics & Communication Engineering</strong></p>
-                        <p>2nd Year — Expected graduation: 2027</p>
-                        <p><strong>Relevant coursework:</strong> Digital Electronics, Signals & Systems, Microprocessors, Analog Circuits, Communication Systems, Embedded Systems</p>
-                    </div>
-                </div>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
                 
-                <!-- Experience 1 -->
-                <div class="timeline-item">
-                    <div class="circle"></div>
-                    <div class="timeline-content">
-                        <h3>Electronics Lab Assistant</h3>
-                        <div class="date">2024 - Present</div>
-                        <p><strong>College Project Lab, TJS Engineering College</strong></p>
-                        <p>Assisted with setting up experiments, maintained test equipment, helped junior students with microcontroller labs.</p>
+                <!-- Project 1 -->
+                <div class="glass-card rounded-xl overflow-hidden group reveal">
+                    <div class="h-48 bg-gray-800 relative flex items-center justify-center overflow-hidden">
+                        <!-- Abstract representation of project -->
+                        <div class="absolute inset-0 bg-gradient-to-t from-gray-900 to-transparent z-10"></div>
+                        <i data-lucide="home" class="w-16 h-16 text-neon transform group-hover:scale-110 transition-transform duration-500"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-white mb-2 group-hover:text-neon transition-colors">IoT Smart Home</h3>
+                        <p class="text-gray-400 text-sm mb-4">
+                            Automated lighting and fan control system using ESP8266 NodeMCU and Blynk App with voice command integration.
+                        </p>
+                        <div class="flex gap-2 mb-4">
+                            <span class="text-xs bg-gray-800 px-2 py-1 rounded text-gray-300">ESP8266</span>
+                            <span class="text-xs bg-gray-800 px-2 py-1 rounded text-gray-300">C++</span>
+                        </div>
+                        <a href="#" class="inline-flex items-center text-neon hover:text-white text-sm font-medium transition">
+                            View Code <i data-lucide="external-link" class="ml-1 w-4 h-4"></i>
+                        </a>
                     </div>
                 </div>
-                
-                <!-- Experience 2 -->
-                <div class="timeline-item">
-                    <div class="circle"></div>
-                    <div class="timeline-content">
-                        <h3>Personal Freelance Projects</h3>
-                        <div class="date">2023 - Present</div>
-                        <p>Prototype design for hobby clients: sensor modules, small automation tasks.</p>
+
+                <!-- Project 2 -->
+                <div class="glass-card rounded-xl overflow-hidden group reveal">
+                    <div class="h-48 bg-gray-800 relative flex items-center justify-center overflow-hidden">
+                        <div class="absolute inset-0 bg-gradient-to-t from-gray-900 to-transparent z-10"></div>
+                        <i data-lucide="sprout" class="w-16 h-16 text-green-400 transform group-hover:scale-110 transition-transform duration-500"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-white mb-2 group-hover:text-neon transition-colors">Smart Agriculture</h3>
+                        <p class="text-gray-400 text-sm mb-4">
+                            Soil moisture monitoring system that automatically waters plants and sends real-time data to the cloud.
+                        </p>
+                        <div class="flex gap-2 mb-4">
+                            <span class="text-xs bg-gray-800 px-2 py-1 rounded text-gray-300">Arduino</span>
+                            <span class="text-xs bg-gray-800 px-2 py-1 rounded text-gray-300">Sensors</span>
+                        </div>
+                        <a href="#" class="inline-flex items-center text-neon hover:text-white text-sm font-medium transition">
+                            View Code <i data-lucide="external-link" class="ml-1 w-4 h-4"></i>
+                        </a>
                     </div>
                 </div>
-                
-                <!-- Achievements -->
-                <div class="timeline-item">
-                    <div class="circle"></div>
-                    <div class="timeline-content">
-                        <h3>Achievements & Awards</h3>
-                        <div class="date">2023 - 2024</div>
-                        <ul>
-                            <li>Won College electronics project prize (2024)</li>
-                            <li>Top performer in Digital Electronics coursework (2023)</li>
-                            <li>Participated in Hackathon / Robotics Competition (2023)</li>
-                        </ul>
+
+                <!-- Project 3 -->
+                <div class="glass-card rounded-xl overflow-hidden group reveal">
+                    <div class="h-48 bg-gray-800 relative flex items-center justify-center overflow-hidden">
+                        <div class="absolute inset-0 bg-gradient-to-t from-gray-900 to-transparent z-10"></div>
+                        <i data-lucide="video" class="w-16 h-16 text-neonPurple transform group-hover:scale-110 transition-transform duration-500"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-white mb-2 group-hover:text-neon transition-colors">Surveillance Robot</h3>
+                        <p class="text-gray-400 text-sm mb-4">
+                            Wi-Fi controlled car with live camera feed using ESP32-CAM, controllable via a web server interface.
+                        </p>
+                        <div class="flex gap-2 mb-4">
+                            <span class="text-xs bg-gray-800 px-2 py-1 rounded text-gray-300">ESP32-CAM</span>
+                            <span class="text-xs bg-gray-800 px-2 py-1 rounded text-gray-300">Web Server</span>
+                        </div>
+                        <a href="#" class="inline-flex items-center text-neon hover:text-white text-sm font-medium transition">
+                            View Code <i data-lucide="external-link" class="ml-1 w-4 h-4"></i>
+                        </a>
                     </div>
                 </div>
+
             </div>
         </div>
     </section>
 
     <!-- Contact Section -->
-    <section id="contact" class="contact-section">
-        <div class="container">
-            <div class="section-title">
-                <h2>Contact Me</h2>
-            </div>
-            
-            <div class="contact-content">
-                <div class="contact-info">
-                    <div class="contact-item">
-                        <div class="contact-icon">
-                            <i class="fas fa-envelope"></i>
-                        </div>
-                        <div class="contact-details">
-                            <h4>Email</h4>
-                            <a href="mailto:logeshwaran@example.com">logeshwaran@example.com</a>
-                        </div>
-                    </div>
-                    
-                    <div class="contact-item">
-                        <div class="contact-icon">
-                            <i class="fas fa-phone"></i>
-                        </div>
-                        <div class="contact-details">
-                            <h4>Phone</h4>
-                            <a href="tel:+91-XXXXXXXXXX">+91-XXXXXXXXXX</a>
-                        </div>
-                    </div>
-                    
-                    <div class="contact-item">
-                        <div class="contact-icon">
-                            <i class="fas fa-map-marker-alt"></i>
-                        </div>
-                        <div class="contact-details">
-                            <h4>Location</h4>
-                            <p>TJS Engineering College</p>
-                        </div>
-                    </div>
-                    
-                    <div class="social-links">
-                        <a href="https://linkedin.com/in/logeshwaran" class="social-link" target="_blank">
-                            <i class="fab fa-linkedin-in"></i>
-                        </a>
-                        <a href="https://github.com/logeshwaran" class="social-link" target="_blank">
-                            <i class="fab fa-github"></i>
-                        </a>
-                        <a href="#" class="social-link">
-                            <i class="fab fa-instagram"></i>
-                        </a>
-                        <a href="#" class="social-link">
-                            <i class="fab fa-twitter"></i>
-                        </a>
-                    </div>
-                </div>
-                
-                <div class="contact-form">
-                    <form id="contactForm">
-                        <div class="form-group">
-                            <label for="name">Full Name</label>
-                            <input type="text" id="name" class="form-control" placeholder="Your Name" required>
-                        </div>
-                        
-                        <div class="form-group">
-                            <label for="email">Email Address</label>
-                            <input type="email" id="email" class="form-control" placeholder="Your Email" required>
-                        </div>
-                        
-                        <div class="form-group">
-                            <label for="subject">Subject</label>
-                            <input type="text" id="subject" class="form-control" placeholder="Subject" required>
-                        </div>
-                        
-                        <div class="form-group">
-                            <label for="message">Message</label>
-                            <textarea id="message" class="form-control" placeholder="Your message here..." required></textarea>
-                        </div>
-                        
-                        <button type="submit" class="btn btn-primary">Send Message</button>
-                    </form>
-                </div>
+    <section id="contact" class="py-20 px-6 bg-black/50">
+        <div class="max-w-4xl mx-auto text-center reveal">
+            <h2 class="text-4xl font-tech font-bold mb-6 text-white">
+                <span class="text-neon">04.</span> Get In Touch
+            </h2>
+            <p class="text-gray-400 mb-10 text-lg">
+                Have an idea for a project or want to discuss IoT trends? My inbox is always open.
+            </p>
+
+            <a href="mailto:logeshwaran@example.com" class="inline-block px-10 py-4 border border-neon text-neon font-bold text-lg rounded hover:bg-neon hover:text-black transition-all duration-300 mb-12">
+                Say Hello
+            </a>
+
+            <div class="flex justify-center gap-8">
+                <a href="#" class="text-gray-400 hover:text-neon transition transform hover:scale-125">
+                    <i data-lucide="github" class="w-8 h-8"></i>
+                </a>
+                <a href="#" class="text-gray-400 hover:text-neon transition transform hover:scale-125">
+                    <i data-lucide="linkedin" class="w-8 h-8"></i>
+                </a>
+                <a href="#" class="text-gray-400 hover:text-neon transition transform hover:scale-125">
+                    <i data-lucide="twitter" class="w-8 h-8"></i>
+                </a>
+                <a href="#" class="text-gray-400 hover:text-neon transition transform hover:scale-125">
+                    <i data-lucide="mail" class="w-8 h-8"></i>
+                </a>
             </div>
         </div>
     </section>
 
-    <!-- Footer -->
-    <footer>
-        <div class="container">
-            <div class="footer-content">
-                <div class="footer-logo">Logesh<span>Waran</span></div>
-                <p class="footer-text">
-                    Interested in collaborating or offering an internship? Send me a message — I’m available for project work and part-time internships in embedded systems and IoT.
-                </p>
-                <div class="social-links">
-                    <a href="https://linkedin.com/in/logeshwaran" class="social-link" target="_blank">
-                        <i class="fab fa-linkedin-in"></i>
-                    </a>
-                    <a href="https://github.com/logeshwaran" class="social-link" target="_blank">
-                        <i class="fab fa-github"></i>
-                    </a>
-                    <a href="#" class="social-link">
-                        <i class="fab fa-blog"></i>
-                    </a>
-                    <a href="#" class="social-link">
-                        <i class="fab fa-youtube"></i>
-                    </a>
-                </div>
-                <div class="copyright">
-                    <p>&copy; 2023 LogeshWaran S. All Rights Reserved.</p>
-                </div>
-            </div>
-        </div>
+    <footer class="py-8 text-center text-gray-600 text-sm glass-card border-x-0 border-b-0 rounded-none">
+        <p>Designed & Built by LogeshWaran S</p>
+        <p class="mt-2 text-xs font-mono text-neon">System Status: ONLINE</p>
     </footer>
 
+    <!-- Scripts -->
     <script>
-        // Mobile menu toggle
-        const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
-        const navLinks = document.querySelector('.nav-links');
-        
-        mobileMenuBtn.addEventListener('click', () => {
-            navLinks.classList.toggle('active');
+        // Initialize Icons
+        lucide.createIcons();
+
+        // 1. Mobile Menu Toggle
+        const menuBtn = document.getElementById('menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
         });
-        
-        // Close mobile menu when clicking on a link
-        document.querySelectorAll('.nav-links a').forEach(link => {
-            link.addEventListener('click', () => {
-                navLinks.classList.remove('active');
-            });
-        });
-        
-        // Smooth scrolling for anchor links
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function(e) {
-                e.preventDefault();
-                
-                const targetId = this.getAttribute('href');
-                if(targetId === '#') return;
-                
-                const targetElement = document.querySelector(targetId);
-                if(targetElement) {
-                    window.scrollTo({
-                        top: targetElement.offsetTop - 80,
-                        behavior: 'smooth'
-                    });
+
+        // 2. Typing Effect
+        const textElement = document.getElementById('typewriter');
+        const texts = ["IoT Enthusiast", "Tech Explorer", "Maker", "Innovator"];
+        let count = 0;
+        let index = 0;
+        let currentText = "";
+        let letter = "";
+
+        (function type() {
+            if (count === texts.length) {
+                count = 0;
+            }
+            currentText = texts[count];
+            letter = currentText.slice(0, ++index);
+            
+            textElement.textContent = letter;
+            
+            if (letter.length === currentText.length) {
+                count++;
+                index = 0;
+                setTimeout(type, 2000); // Pause at end of word
+            } else {
+                setTimeout(type, 100); // Typing speed
+            }
+        }());
+
+        // 3. Scroll Reveal Animation
+        const revealElements = document.querySelectorAll('.reveal');
+
+        const revealOnScroll = () => {
+            const windowHeight = window.innerHeight;
+            const elementVisible = 150;
+
+            revealElements.forEach((reveal) => {
+                const elementTop = reveal.getBoundingClientRect().top;
+                if (elementTop < windowHeight - elementVisible) {
+                    reveal.classList.add('active');
                 }
             });
-        });
-        
-        // Form submission handling
-        const contactForm = document.getElementById('contactForm');
-        contactForm.addEventListener('submit', function(e) {
-            e.preventDefault();
-            
-            // Get form values
-            const name = document.getElementById('name').value;
-            const email = document.getElementById('email').value;
-            const subject = document.getElementById('subject').value;
-            const message = document.getElementById('message').value;
-            
-            // In a real scenario, you would send this data to a server
-            // For now, just show an alert
-            alert(`Thank you ${name}! Your message has been sent. I'll get back to you at ${email} soon.`);
-            
-            // Reset the form
-            contactForm.reset();
-        });
-        
-        // Add scroll effect to header
-        window.addEventListener('scroll', function() {
-            const header = document.querySelector('header');
-            if(window.scrollY > 50) {
-                header.style.boxShadow = '0 5px 20px rgba(0, 0, 0, 0.1)';
-            } else {
-                header.style.boxShadow = '0 2px 15px rgba(0, 0, 0, 0.1)';
+        };
+
+        window.addEventListener('scroll', revealOnScroll);
+        // Trigger once on load
+        revealOnScroll();
+
+        // 4. Advanced Canvas Background (Network/IoT Animation)
+        const canvas = document.getElementById('canvas-bg');
+        const ctx = canvas.getContext('2d');
+
+        let particlesArray;
+
+        // Set canvas size
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        class Particle {
+            constructor(x, y, directionX, directionY, size, color) {
+                this.x = x;
+                this.y = y;
+                this.directionX = directionX;
+                this.directionY = directionY;
+                this.size = size;
+                this.color = color;
             }
+
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2, false);
+                ctx.fillStyle = '#00f3ff'; // Neon Blue Dots
+                ctx.fill();
+            }
+
+            update() {
+                if (this.x > canvas.width || this.x < 0) {
+                    this.directionX = -this.directionX;
+                }
+                if (this.y > canvas.height || this.y < 0) {
+                    this.directionY = -this.directionY;
+                }
+                this.x += this.directionX;
+                this.y += this.directionY;
+                this.draw();
+            }
+        }
+
+        function init() {
+            particlesArray = [];
+            // Calculate number of particles based on screen size (denser on desktop)
+            let numberOfParticles = (canvas.height * canvas.width) / 12000;
+            
+            for (let i = 0; i < numberOfParticles; i++) {
+                let size = (Math.random() * 2) + 1;
+                let x = (Math.random() * ((innerWidth - size * 2) - (size * 2)) + size * 2);
+                let y = (Math.random() * ((innerHeight - size * 2) - (size * 2)) + size * 2);
+                let directionX = (Math.random() * 1) - 0.5;
+                let directionY = (Math.random() * 1) - 0.5;
+                let color = '#00f3ff';
+
+                particlesArray.push(new Particle(x, y, directionX, directionY, size, color));
+            }
+        }
+
+        function connect() {
+            let opacityValue = 1;
+            for (let a = 0; a < particlesArray.length; a++) {
+                for (let b = a; b < particlesArray.length; b++) {
+                    let distance = ((particlesArray[a].x - particlesArray[b].x) * (particlesArray[a].x - particlesArray[b].x)) +
+                                   ((particlesArray[a].y - particlesArray[b].y) * (particlesArray[a].y - particlesArray[b].y));
+                    
+                    if (distance < (canvas.width/7) * (canvas.height/7)) {
+                        opacityValue = 1 - (distance / 20000);
+                        ctx.strokeStyle = 'rgba(0, 243, 255,' + opacityValue + ')';
+                        ctx.lineWidth = 1;
+                        ctx.beginPath();
+                        ctx.moveTo(particlesArray[a].x, particlesArray[a].y);
+                        ctx.lineTo(particlesArray[b].x, particlesArray[b].y);
+                        ctx.stroke();
+                    }
+                }
+            }
+        }
+
+        function animate() {
+            requestAnimationFrame(animate);
+            ctx.clearRect(0, 0, innerWidth, innerHeight);
+
+            for (let i = 0; i < particlesArray.length; i++) {
+                particlesArray[i].update();
+            }
+            connect();
+        }
+
+        // Resize event
+        window.addEventListener('resize', () => {
+            canvas.width = innerWidth;
+            canvas.height = innerHeight;
+            init();
         });
+
+        // Start animation
+        init();
+        animate();
+
     </script>
 </body>
 </html>
